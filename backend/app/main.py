@@ -11,7 +11,13 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .crud import seed_initial_patients
-from .database import Base, SessionLocal, engine
+from .database import (
+    Base,
+    SessionLocal,
+    engine,
+    mark_db_initialized,
+    register_db_initializer,
+)
 from .routes import router as api_router
 
 FIELD_LABELS = {
@@ -35,13 +41,21 @@ def init_db(seed: bool = True) -> None:
             seed_initial_patients(db)
         finally:
             db.close()
+    mark_db_initialized()
+
+
+def _init_from_env() -> None:
+    should_seed = os.getenv("SKIP_INITIAL_SEED", "").lower() not in {"1", "true", "yes"}
+    init_db(seed=should_seed)
+
+
+register_db_initializer(_init_from_env)
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     """Initialize database schema and initial data on startup."""
-    should_seed = os.getenv("SKIP_INITIAL_SEED", "").lower() not in {"1", "true", "yes"}
-    init_db(seed=should_seed)
+    _init_from_env()
     yield
 
 

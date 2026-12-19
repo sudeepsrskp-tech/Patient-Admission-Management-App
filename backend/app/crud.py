@@ -3,6 +3,7 @@
 from datetime import timedelta
 from typing import Optional
 from sqlalchemy import func
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .models import AppMeta, Patient
@@ -86,7 +87,10 @@ def seed_initial_patients(db: Session) -> None:
 
     db.add_all(sample_patients)
     db.add(AppMeta(key="seeded", value="true"))
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
 
 
 def list_patients(
