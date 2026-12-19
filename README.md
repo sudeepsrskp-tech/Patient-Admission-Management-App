@@ -6,7 +6,7 @@ A full-stack **Patient Admission Management App** built for hospital staff to ad
 
 ## Live Demo
 
-- **Live App URL:** `https://your-live-app-url.onrender.com` *(Deploy using the included [render.yaml](render.yaml) or [Dockerfile](Dockerfile), then update this link before submitting.)*
+- **Live App URL:** `https://patient-admission-management-app-ub.vercel.app/` *(Deploy using the included [render.yaml](render.yaml) or [Dockerfile](Dockerfile), then update this link before submitting.)*
 - **API Documentation (Swagger UI):** `https://your-live-app-url.onrender.com/docs`
 
 ---
